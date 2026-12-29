@@ -1,0 +1,315 @@
+/* =============================================================
+   NERA — Per-page astrophysics backgrounds
+   Each inner page gets a distinct phenomenon instead of a
+   repeated backdrop. All fixed, behind content, decorative
+   (aria-hidden), and built from gradients only — no images.
+
+   About         -> Nebula (stellar nursery)
+   Highlight     -> Supernova explosion
+   Announcement  -> Pulsar (rotating neutron star)
+   Team          -> Galaxy cluster
+   Contact       -> Accretion disk around a black hole
+   Gallery       -> Spiral galaxy
+   Article       -> Cosmic microwave background / deep field
+   ============================================================= */
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ================= About — Nebula ================= */
+.bg-nebula .nebula-cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1.5px);
+}
+.bg-nebula .nebula-cloud--1 {
+  width: 60vmin; height: 60vmin;
+  top: 6%; left: 4%;
+  background: radial-gradient(circle at 40% 40%, rgba(255, 110, 199, 0.32), rgba(255, 110, 199, 0.07) 45%, transparent 72%);
+  animation: nebula-drift-a 46s ease-in-out infinite;
+}
+.bg-nebula .nebula-cloud--2 {
+  width: 54vmin; height: 54vmin;
+  bottom: 2%; right: 6%;
+  background: radial-gradient(circle at 60% 50%, rgba(94, 234, 212, 0.28), rgba(94, 234, 212, 0.06) 45%, transparent 72%);
+  animation: nebula-drift-b 58s ease-in-out infinite;
+}
+.bg-nebula .nebula-cloud--3 {
+  width: 48vmin; height: 48vmin;
+  top: 30%; left: 42%;
+  background: radial-gradient(circle at 50% 50%, rgba(157, 148, 255, 0.26), rgba(157, 148, 255, 0.05) 45%, transparent 72%);
+  animation: nebula-drift-a 52s ease-in-out infinite reverse;
+}
+.bg-nebula .nebula-spark {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.75);
+  animation: nebula-twinkle 4s ease-in-out infinite;
+}
+.bg-nebula .nebula-spark--1 { top: 20%; left: 28%; animation-delay: 0s; }
+.bg-nebula .nebula-spark--2 { top: 54%; left: 64%; animation-delay: 1.3s; }
+.bg-nebula .nebula-spark--3 { top: 70%; left: 22%; animation-delay: 2.4s; }
+.bg-nebula .nebula-spark--4 { top: 30%; left: 76%; animation-delay: 0.7s; }
+
+@keyframes nebula-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3vmin, -2vmin) scale(1.08); }
+}
+@keyframes nebula-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-4vmin, 3vmin) scale(1.05); }
+}
+@keyframes nebula-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ================= Highlight — Supernova ================= */
+.bg-supernova .supernova-rays {
+  position: absolute;
+  top: 32%; left: 50%;
+  width: 78vmin; height: 78vmin;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: repeating-conic-gradient(from 0deg, rgba(255, 184, 120, 0.16) 0deg 2.2deg, transparent 2.2deg 30deg);
+  border-radius: 50%;
+  mask-image: radial-gradient(circle, black 15%, transparent 66%);
+  -webkit-mask-image: radial-gradient(circle, black 15%, transparent 66%);
+  animation: supernova-ray-spin 110s linear infinite;
+}
+.bg-supernova .supernova-ring {
+  position: absolute;
+  top: 32%; left: 50%;
+  width: 9vmin; height: 9vmin;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 200, 150, 0.5);
+  transform: translate(-50%, -50%) scale(1);
+  animation: supernova-expand 6s cubic-bezier(0.15, 0.6, 0.4, 1) infinite;
+}
+.bg-supernova .supernova-ring--2 { animation-delay: 2s; }
+.bg-supernova .supernova-ring--3 { animation-delay: 4s; }
+.bg-supernova .supernova-core {
+  position: absolute;
+  top: 32%; left: 50%;
+  width: 9vmin; height: 9vmin;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff 0%, #ffe9c2 30%, #ff9d5c 62%, transparent 100%);
+  box-shadow: 0 0 60px 20px rgba(255, 157, 92, 0.32);
+  animation: supernova-core-pulse 5s ease-in-out infinite;
+}
+
+@keyframes supernova-ray-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes supernova-expand {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.65; }
+  100% { transform: translate(-50%, -50%) scale(9); opacity: 0; }
+}
+@keyframes supernova-core-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+/* ================= Announcement — Pulsar ================= */
+.bg-pulsar .pulsar-beams {
+  position: absolute;
+  top: 42%; left: 50%;
+  width: 140vmax; height: 140vmax;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(from 0deg,
+    rgba(157, 180, 255, 0.24) 0deg, transparent 5deg,
+    transparent 175deg, rgba(157, 180, 255, 0.24) 180deg, transparent 185deg,
+    transparent 355deg, rgba(157, 180, 255, 0.24) 360deg);
+  mask-image: radial-gradient(circle, black 0%, black 6%, transparent 34%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, black 6%, transparent 34%);
+  animation: pulsar-spin 7s linear infinite;
+}
+.bg-pulsar .pulsar-core {
+  position: absolute;
+  top: 42%; left: 50%;
+  width: 3.5vmin; height: 3.5vmin;
+  min-width: 14px; min-height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff 0%, #cfe0ff 40%, #9db4ff 70%, transparent 100%);
+  box-shadow: 0 0 40px 14px rgba(157, 180, 255, 0.5);
+  animation: pulsar-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes pulsar-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes pulsar-blink {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* ================= Team — Galaxy cluster ================= */
+.bg-cluster .cluster-galaxy {
+  position: absolute;
+  border-radius: 50%;
+  animation: cluster-shimmer 9s ease-in-out infinite;
+}
+.bg-cluster .cluster-galaxy--1 {
+  width: 22vmin; height: 9vmin;
+  top: 12%; left: 12%;
+  transform: rotate(-25deg);
+  background: radial-gradient(ellipse at 35% 50%, rgba(255, 220, 180, 0.4), rgba(255, 180, 130, 0.1) 55%, transparent 78%);
+  animation-delay: 0s;
+}
+.bg-cluster .cluster-galaxy--2 {
+  width: 17vmin; height: 7vmin;
+  top: 60%; left: 66%;
+  transform: rotate(35deg);
+  background: radial-gradient(ellipse at 35% 50%, rgba(157, 180, 255, 0.4), rgba(157, 180, 255, 0.1) 55%, transparent 78%);
+  animation-delay: 1.6s;
+}
+.bg-cluster .cluster-galaxy--3 {
+  width: 13vmin; height: 5.5vmin;
+  top: 28%; left: 68%;
+  transform: rotate(-15deg);
+  background: radial-gradient(ellipse at 35% 50%, rgba(255, 158, 194, 0.35), rgba(255, 158, 194, 0.08) 55%, transparent 78%);
+  animation-delay: 3.2s;
+}
+.bg-cluster .cluster-galaxy--4 {
+  width: 11vmin; height: 11vmin;
+  top: 68%; left: 18%;
+  background: radial-gradient(circle, rgba(210, 255, 230, 0.32), rgba(210, 255, 230, 0.08) 55%, transparent 78%);
+  animation-delay: 4.8s;
+}
+.bg-cluster .cluster-galaxy--5 {
+  width: 8vmin; height: 8vmin;
+  top: 44%; left: 40%;
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.28), rgba(255, 240, 200, 0.06) 55%, transparent 78%);
+  animation-delay: 2.2s;
+}
+.bg-cluster .cluster-galaxy--6 {
+  width: 15vmin; height: 6vmin;
+  top: 8%; left: 62%;
+  transform: rotate(60deg);
+  background: radial-gradient(ellipse at 35% 50%, rgba(180, 200, 255, 0.3), rgba(180, 200, 255, 0.07) 55%, transparent 78%);
+  animation-delay: 5.6s;
+}
+
+@keyframes cluster-shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* ================= Contact — Accretion disk ================= */
+.bg-accretion .accretion-disk {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 46vmin; height: 46vmin;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(from 0deg,
+    rgba(255, 200, 140, 0.55) 0deg,
+    rgba(255, 140, 90, 0.32) 90deg,
+    rgba(120, 90, 160, 0.16) 180deg,
+    rgba(157, 180, 255, 0.28) 270deg,
+    rgba(255, 200, 140, 0.55) 360deg);
+  mask-image: radial-gradient(circle, transparent 0%, transparent 34%, black 40%, black 60%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, transparent 0%, transparent 34%, black 40%, black 60%, transparent 72%);
+  animation: accretion-spin 42s linear infinite;
+  z-index: 1;
+}
+.bg-accretion .accretion-void {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 19vmin; height: 19vmin;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #000 55%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);
+  box-shadow: 0 0 44px 16px rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+@keyframes accretion-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ================= Gallery — Spiral galaxy ================= */
+.bg-spiral .spiral-wrap {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 64vmin; height: 64vmin;
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: spiral-spin 150s linear infinite;
+  z-index: 1;
+}
+.bg-spiral .spiral-arm {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+}
+.bg-spiral .spiral-arm--1 {
+  width: 100%; height: 34%;
+  transform: translate(-50%, -50%) rotate(15deg);
+  background: radial-gradient(ellipse at 28% 50%, rgba(157, 180, 255, 0.32), transparent 72%);
+}
+.bg-spiral .spiral-arm--2 {
+  width: 88%; height: 28%;
+  transform: translate(-50%, -50%) rotate(105deg);
+  background: radial-gradient(ellipse at 28% 50%, rgba(255, 200, 150, 0.28), transparent 72%);
+}
+.bg-spiral .spiral-arm--3 {
+  width: 68%; height: 22%;
+  transform: translate(-50%, -50%) rotate(-60deg);
+  background: radial-gradient(ellipse at 28% 50%, rgba(255, 158, 194, 0.24), transparent 72%);
+}
+.bg-spiral .spiral-core {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 9vmin; height: 9vmin;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff8ea 0%, #ffd9a0 45%, transparent 100%);
+  box-shadow: 0 0 40px 14px rgba(255, 217, 160, 0.38);
+  z-index: 2;
+}
+
+@keyframes spiral-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ================= Article — Cosmic microwave background ================= */
+.bg-cmb .cmb-patch {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(20px);
+}
+.bg-cmb .cmb-patch--1 { width: 40vmin; height: 30vmin; top: 6%;  left: 10%; background: radial-gradient(circle, rgba(255, 140, 120, 0.16), transparent 70%); }
+.bg-cmb .cmb-patch--2 { width: 46vmin; height: 34vmin; top: 50%; left: 56%; background: radial-gradient(circle, rgba(120, 150, 255, 0.16), transparent 70%); }
+.bg-cmb .cmb-patch--3 { width: 34vmin; height: 28vmin; top: 62%; left: 8%;  background: radial-gradient(circle, rgba(255, 210, 120, 0.13), transparent 70%); }
+.bg-cmb .cmb-patch--4 { width: 38vmin; height: 30vmin; top: 4%;  left: 58%; background: radial-gradient(circle, rgba(150, 255, 210, 0.12), transparent 70%); }
+
+.bg-cmb .cmb-speckle {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 6% 14%, rgba(255, 255, 255, 0.9), transparent 100%),
+    radial-gradient(1px 1px at 18% 62%, rgba(255, 255, 255, 0.7), transparent 100%),
+    radial-gradient(1.4px 1.4px at 30% 30%, rgba(255, 255, 255, 0.9), transparent 100%),
+    radial-gradient(1px 1px at 42% 80%, rgba(255, 255, 255, 0.6), transparent 100%),
+    radial-gradient(1px 1px at 54% 20%, rgba(255, 255, 255, 0.8), transparent 100%),
+    radial-gradient(1.4px 1.4px at 66% 54%, rgba(255, 255, 255, 0.85), transparent 100%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255, 255, 255, 0.65), transparent 100%),
+    radial-gradient(1px 1px at 88% 68%, rgba(255, 255, 255, 0.75), transparent 100%),
+    radial-gradient(1.2px 1.2px at 10% 84%, rgba(255, 255, 255, 0.7), transparent 100%),
+    radial-gradient(1px 1px at 96% 40%, rgba(255, 255, 255, 0.8), transparent 100%);
+  background-repeat: repeat;
+  background-size: 130px 130px;
+  opacity: 0.5;
+}
